@@ -1,0 +1,244 @@
+{
+  "info": {
+    "name": "Smart Farming API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 GET seluruh data (200)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": []
+      }
+    },
+    {
+      "name": "02 POST sukses (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kelembaban\": 60, \"tds\": 450, \"kekeruhan\": 20, \"suhuAir\": 26, \"aliranAir\": 30, \"oksigenTerlarut\": 8, \"intensitasCahaya\": 150, \"suhuUdara\": 30, \"ec\": 1.8, \"ph\": 6.8}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "03 POST field ph kosong (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kelembaban\": 60, \"tds\": 450, \"kekeruhan\": 20, \"suhuAir\": 26, \"aliranAir\": 30, \"oksigenTerlarut\": 8, \"intensitasCahaya\": 150, \"suhuUdara\": 30, \"ec\": 1.8}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04 POST tipe data salah (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kelembaban\": 60, \"tds\": \"banyak\", \"kekeruhan\": 20, \"suhuAir\": 26, \"aliranAir\": 30, \"oksigenTerlarut\": 8, \"intensitasCahaya\": 150, \"suhuUdara\": 30, \"ec\": 1.8, \"ph\": 6.8}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "05 POST nilai di luar batas (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kelembaban\": 60, \"tds\": 450, \"kekeruhan\": 20, \"suhuAir\": 26, \"aliranAir\": 30, \"oksigenTerlarut\": 8, \"intensitasCahaya\": 150, \"suhuUdara\": 30, \"ec\": 1.8, \"ph\": 20}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "06 POST JSON rusak (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sensors",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ph\": }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "07 PUT sukses (200)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/sensors/2",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kelembaban\": 60, \"tds\": 500, \"kekeruhan\": 20, \"suhuAir\": 26, \"aliranAir\": 30, \"oksigenTerlarut\": 8, \"intensitasCahaya\": 150, \"suhuUdara\": 30, \"ec\": 1.8, \"ph\": 7.2}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "08 PUT validasi gagal (400)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/sensors/2",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kelembaban\": 150, \"tds\": 450, \"kekeruhan\": 20, \"suhuAir\": 26, \"aliranAir\": 30, \"oksigenTerlarut\": 8, \"intensitasCahaya\": 150, \"suhuUdara\": 30, \"ec\": 1.8, \"ph\": 6.8}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09 PUT id tidak ditemukan (404)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/sensors/999",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kelembaban\": 60, \"tds\": 500, \"kekeruhan\": 20, \"suhuAir\": 26, \"aliranAir\": 30, \"oksigenTerlarut\": 8, \"intensitasCahaya\": 150, \"suhuUdara\": 30, \"ec\": 1.8, \"ph\": 7.2}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 PUT id tidak valid (400)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/sensors/abc",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kelembaban\": 60, \"tds\": 500, \"kekeruhan\": 20, \"suhuAir\": 26, \"aliranAir\": 30, \"oksigenTerlarut\": 8, \"intensitasCahaya\": 150, \"suhuUdara\": 30, \"ec\": 1.8, \"ph\": 7.2}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "11 DELETE sukses (200)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/sensors/2",
+        "header": []
+      }
+    },
+    {
+      "name": "12 DELETE id tidak ditemukan (404)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/sensors/2",
+        "header": []
+      }
+    },
+    {
+      "name": "13 DELETE id tidak valid (400)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/sensors/abc",
+        "header": []
+      }
+    }
+  ]
+}
