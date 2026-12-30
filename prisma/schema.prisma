@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model SensorReading {
+  id               Int      @id @default(autoincrement())
+  kelembaban       Float
+  tds              Float
+  kekeruhan        Float
+  suhuAir          Float
+  aliranAir        Float
+  oksigenTerlarut  Float
+  intensitasCahaya Float
+  suhuUdara        Float
+  ec               Float
+  ph               Float
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
